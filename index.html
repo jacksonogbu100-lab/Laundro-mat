@@ -3,7 +3,7 @@
     <head>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>sam Dry Cleaning Certer</title>
+      <title>SAM Laundry Studio</title>
       <link
         href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@400;500;700;800;900&display=swap"
         rel="stylesheet"
@@ -31,25 +31,30 @@
         <div class="login-box">
           <div class="login-logo">SAM</div>
           <div class="login-tagline">Dry Cleaning Center</div>
+          <div class="login-kicker">Staff workspace</div>
+          <h1 class="login-title">Welcome back</h1>
+          <p class="login-copy">Use any name and password to enter the demo dashboard.</p>
           <input
             class="login-input"
             id="li-email"
-            type="email"
-            placeholder="Staff email address"
+            type="text"
+            placeholder="Your name"
+            autocomplete="username"
             onkeydown="if (event.key === 'Enter') doLogin();"
           />
           <input
             class="login-input"
             id="li-pass"
             type="password"
-            placeholder="Password"
+            placeholder="Any password"
+            autocomplete="current-password"
             onkeydown="if (event.key === 'Enter') doLogin();"
           />
           <button class="login-btn" id="li-btn" onclick="doLogin()">
             Sign In →
           </button>
           <div class="login-err" id="li-err"></div>
-          <div class="login-hint">Contact your manager to get access</div>
+          <div class="login-hint">Demo access · no account required</div>
         </div>
       </div>
 
@@ -63,28 +68,28 @@
           </a>
           <div class="nav-links">
             <div class="nav-link active" onclick="showPage('dashboard', this)">
-              <span class="nav-dot"></span>Dashboard
+              <span class="nav-icon">⌂</span><span>Dashboard</span>
             </div>
             <div class="nav-link" onclick="showPage('orders', this)">
-              <span class="nav-dot"></span>Orders
+              <span class="nav-icon">◫</span><span>Orders</span>
             </div>
             <div class="nav-link" onclick="showPage('billing', this)">
-              <span class="nav-dot"></span>Billing
+              <span class="nav-icon">₦</span><span>Billing</span>
             </div>
             <div class="nav-link" onclick="showPage('employees', this)">
-              <span class="nav-dot"></span>Employees
+              <span class="nav-icon">♙</span><span>Employees</span>
             </div>
             <div class="nav-link" onclick="showPage('inventory', this)">
-              <span class="nav-dot"></span>Inventory
+              <span class="nav-icon">◇</span><span>Inventory</span>
             </div>
             <div class="nav-link" onclick="showPage('customers', this)">
-              <span class="nav-dot"></span>Customers
+              <span class="nav-icon">◎</span><span>Customers</span>
             </div>
             <div class="nav-link" onclick="showPage('pickup', this)">
-              <span class="nav-dot"></span>Pickup Portal
+              <span class="nav-icon">↗</span><span>Pickup Portal</span>
             </div>
             <div class="nav-link" onclick="showPage('reports', this)">
-              <span class="nav-dot"></span>Reports
+              <span class="nav-icon">↟</span><span>Reports</span>
             </div>
           </div>
           <div class="nav-right">
@@ -109,6 +114,20 @@
         <div class="main">
           <!-- ══ DASHBOARD ══ -->
           <div class="page active" id="page-dashboard">
+            <div class="dashboard-head">
+              <div>
+                <div class="eyebrow">Operations overview</div>
+                <h1>Good day, <span id="dashboard-user">Team</span>.</h1>
+                <p>Everything happening at SAM Laundry, in one place.</p>
+              </div>
+              <div class="date-card">
+                <span class="date-dot"></span>
+                <div>
+                  <strong id="current-date">Today</strong>
+                  <span id="current-time">--:--</span>
+                </div>
+              </div>
+            </div>
             <div class="hero-bar">
               <div class="hero-stat g1">
                 <div class="hs-label">Total Orders</div>
@@ -242,7 +261,7 @@
             <div class="hero-bar" style="grid-template-columns: repeat(3, 1fr)">
               <div class="hero-stat g1">
                 <div class="hs-label">Total Revenue</div>
-                <div class="hs-value" id="b-rev">$0</div>
+                <div class="hs-value" id="b-rev">₦0</div>
                 <div class="hs-sub">All time</div>
               </div>
               <div class="hero-stat g2">
@@ -252,7 +271,7 @@
               </div>
               <div class="hero-stat g3">
                 <div class="hs-label">Collected</div>
-                <div class="hs-value" id="b-coll">$0</div>
+                <div class="hs-value" id="b-coll">₦0</div>
                 <div class="hs-sub">Paid invoices</div>
               </div>
             </div>
@@ -511,7 +530,7 @@
             <div class="hero-bar">
               <div class="hero-stat g1">
                 <div class="hs-label">Total Revenue</div>
-                <div class="hs-value" id="rp-rev">$0</div>
+                <div class="hs-value" id="rp-rev">₦0</div>
                 <div class="hs-sub">All orders</div>
               </div>
               <div class="hero-stat g2">
@@ -598,17 +617,27 @@
                 <label class="fl">Item</label>
                 <select class="fc" id="o-item" onchange="calcTotal()">
                   <option value="">Select...</option>
-                  <option value="Suit Jacket" data-price="18">
-                    Suit Jacket — $18
+                  <option value="Suit Jacket" data-price="2000">
+                    Suit Jacket — ₦2,000
                   </option>
-                  <option value="Shirt" data-price="6">Shirt — $6</option>
-                  <option value="Trousers" data-price="10">
-                    Trousers — $10
+                  <option value="Shirt" data-price="2500">
+                    Shirt — ₦2,500
                   </option>
-                  <option value="Dress" data-price="22">Dress — $22</option>
-                  <option value="Coat" data-price="30">Coat — $30</option>
-                  <option value="Blanket" data-price="25">Blanket — $25</option>
-                  <option value="Tie" data-price="8">Tie — $8</option>
+                  <option value="Trousers" data-price="1500">
+                    Trousers — ₦1,500
+                  </option>
+                  <option value="Dress" data-price="8000">
+                    Dress — ₦8,000
+                  </option>
+                  <option value="Coat" data-price="10000">
+                    Coat — ₦5,000
+                  </option>
+                  <option value="Blanket" data-price="8500">
+                    Blanket — ₦8,000
+                  </option>
+                  <option value="Tie" data-price="1000">
+                    Tie — ₦1,000
+                  </option>
                 </select>
               </div>
             </div>
@@ -667,7 +696,7 @@
                 <span>Qty × Price</span><span id="r-calc">—</span>
               </div>
               <div class="rr rtot">
-                <span>TOTAL</span><span id="r-total">$0.00</span>
+                <span>TOTAL</span><span id="r-total">₦0</span>
               </div>
             </div>
           </div>
@@ -709,12 +738,12 @@
             </div>
             <div class="fr">
               <div class="fg">
-                <label class="fl">Amount ($)</label
+                <label class="fl">Amount (₦)</label
                 ><input
                   class="fc"
                   id="inv-amt"
                   type="number"
-                  placeholder="0.00"
+                  placeholder="0"
                 />
               </div>
               <div class="fg">
@@ -766,12 +795,12 @@
                 ><input class="fc" id="em-phone" type="text" />
               </div>
               <div class="fg">
-                <label class="fl">Hourly Rate ($)</label
+                <label class="fl">Hourly Rate (₦)</label
                 ><input
                   class="fc"
                   id="em-rate"
                   type="number"
-                  placeholder="15"
+                  placeholder="800"
                 />
               </div>
             </div>
@@ -851,12 +880,12 @@
               </div>
             </div>
             <div class="fg">
-              <label class="fl">Unit Cost ($)</label
+              <label class="fl">Unit Cost (₦)</label
               ><input
                 class="fc"
                 id="it-cost"
                 type="number"
-                placeholder="0.00"
+                placeholder="0"
               />
             </div>
           </div>

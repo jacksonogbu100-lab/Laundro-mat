@@ -15,6 +15,16 @@ if (!DEMO_MODE) {
   } catch (e) {}
 }
 
+function dateOffset(days = 0) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0"),
+  ].join("-");
+}
+
 // ── SAMPLE DATA (demo mode) ──
 let orders = [
   {
@@ -25,8 +35,8 @@ let orders = [
     service: "Dry Cleaning",
     qty: 2,
     status: "Ready",
-    due: "2026-05-06",
-    total: 36,
+    due: dateOffset(1),
+    total: 12000,
     paid: false,
     assigned: "Rosa P.",
     notes: "",
@@ -39,8 +49,8 @@ let orders = [
     service: "Dry Cleaning",
     qty: 1,
     status: "Processing",
-    due: "2026-05-07",
-    total: 22,
+    due: dateOffset(2),
+    total: 8000,
     paid: false,
     assigned: "Dev K.",
     notes: "Handle gently",
@@ -53,8 +63,8 @@ let orders = [
     service: "Laundry",
     qty: 5,
     status: "Pending",
-    due: "2026-05-08",
-    total: 30,
+    due: dateOffset(3),
+    total: 12500,
     paid: true,
     assigned: "",
     notes: "",
@@ -67,8 +77,8 @@ let orders = [
     service: "Dry Cleaning",
     qty: 1,
     status: "Ready",
-    due: "2026-05-06",
-    total: 30,
+    due: dateOffset(1),
+    total: 10000,
     paid: false,
     assigned: "Rose P.",
     notes: "",
@@ -81,8 +91,8 @@ let orders = [
     service: "Pressing",
     qty: 3,
     status: "Processing",
-    due: "2026-05-09",
-    total: 30,
+    due: dateOffset(4),
+    total: 10500,
     paid: true,
     assigned: "Dev K.",
     notes: "",
@@ -93,40 +103,40 @@ let invoices = [
     id: "INV-001",
     customer: "Margaret ",
     order_id: "ORD-001",
-    date: "2026-05-04",
-    amount: 36,
+    date: dateOffset(0),
+    amount: 12000,
     status: "Unpaid",
   },
   {
     id: "INV-002",
     customer: "James Okafor",
     order_id: "ORD-002",
-    date: "2026-05-04",
-    amount: 22,
+    date: dateOffset(-1),
+    amount: 8000,
     status: "Unpaid",
   },
   {
     id: "INV-003",
     customer: "Precious Naira",
     order_id: "ORD-003",
-    date: "2026-05-03",
-    amount: 30,
+    date: dateOffset(-2),
+    amount: 12500,
     status: "Paid",
   },
   {
     id: "INV-004",
     customer: "Toni max",
     order_id: "ORD-004",
-    date: "2026-05-05",
-    amount: 30,
+    date: dateOffset(0),
+    amount: 10000,
     status: "Unpaid",
   },
   {
     id: "INV-005",
     customer: "Sofia ",
     order_id: "ORD-005",
-    date: "2026-05-02",
-    amount: 30,
+    date: dateOffset(-3),
+    amount: 10500,
     status: "Paid",
   },
 ];
@@ -136,7 +146,7 @@ let employees = [
     name: "Rose ",
     role: "Cleaner",
     phone: "09111111111",
-    rate: 16,
+    rate: 800,
     on_duty: true,
     clock_in: "08:00",
     clock_out: null,
@@ -148,7 +158,7 @@ let employees = [
     name: "Peter",
     role: "Presser",
     phone: "09122222222",
-    rate: 15,
+    rate: 750,
     on_duty: true,
     clock_in: "08:30",
     clock_out: null,
@@ -160,7 +170,7 @@ let employees = [
     name: "Tina ",
     role: "Front Desk",
     phone: "09133333333",
-    rate: 14,
+    rate: 700,
     on_duty: true,
     clock_in: "09:00",
     clock_out: null,
@@ -172,7 +182,7 @@ let employees = [
     name: "Carlos ",
     role: "Supervisor",
     phone: "09144444444",
-    rate: 20,
+    rate: 1200,
     on_duty: true,
     clock_in: "07:45",
     clock_out: null,
@@ -184,7 +194,7 @@ let employees = [
     name: "MUSA",
     role: "Driver",
     phone: "09155555555",
-    rate: 15,
+    rate: 750,
     on_duty: true,
     clock_in: null,
     clock_out: null,
@@ -196,7 +206,7 @@ let employees = [
     name: " Benjamin",
     role: "Cleaner",
     phone: "09166666666",
-    rate: 16,
+    rate: 800,
     on_duty: false,
     clock_in: null,
     clock_out: null,
@@ -211,7 +221,7 @@ let inventory = [
     category: "Packaging",
     qty: 320,
     min_level: 100,
-    cost: 0.12,
+    cost: 150,
   },
   {
     id: "2",
@@ -219,7 +229,7 @@ let inventory = [
     category: "Chemicals",
     qty: 48,
     min_level: 20,
-    cost: 18.5,
+    cost: 28500,
   },
   {
     id: "3",
@@ -227,7 +237,7 @@ let inventory = [
     category: "Packaging",
     qty: 1200,
     min_level: 400,
-    cost: 0.05,
+    cost: 80,
   },
   {
     id: "4",
@@ -235,7 +245,7 @@ let inventory = [
     category: "Tags & Labels",
     qty: 85,
     min_level: 200,
-    cost: 0.03,
+    cost: 50,
   },
   {
     id: "5",
@@ -243,7 +253,7 @@ let inventory = [
     category: "Chemicals",
     qty: 32,
     min_level: 15,
-    cost: 9.75,
+    cost: 4500,
   },
   {
     id: "6",
@@ -251,7 +261,7 @@ let inventory = [
     category: "Packaging",
     qty: 410,
     min_level: 150,
-    cost: 0.09,
+    cost: 120,
   },
 ];
 let customers = [
@@ -261,7 +271,7 @@ let customers = [
     phone: "80000000001",
     email: "Margaret.com",
     orders_count: 14,
-    total_spent: 420,
+    total_spent: 112000,
     active: true,
   },
   {
@@ -270,7 +280,7 @@ let customers = [
     phone: "80000000002",
     email: "james.o@email.com",
     orders_count: 7,
-    total_spent: 210,
+    total_spent: 56000,
     active: true,
   },
   {
@@ -279,7 +289,7 @@ let customers = [
     phone: "90000000003",
     email: "precious.n@email.com",
     orders_count: 22,
-    total_spent: 680,
+    total_spent: 176000,
     active: true,
   },
   {
@@ -288,7 +298,7 @@ let customers = [
     phone: "90000000004",
     email: "Toni@email.com",
     orders_count: 3,
-    total_spent: 95,
+    total_spent: 24000,
     active: false,
   },
   {
@@ -297,7 +307,7 @@ let customers = [
     phone: "90000000005",
     email: "sofia.b@email.com",
     orders_count: 18,
-    total_spent: 540,
+    total_spent: 144000,
     active: true,
   },
   {
@@ -306,13 +316,18 @@ let customers = [
     phone: "90000000006",
     email: "maxi@email.com",
     orders_count: 44,
-    total_spent: 700,
+    total_spent: 352000,
     active: true,
   },
 ];
 let orderCounter = 6,
   invoiceCounter = 6;
 let currentReceipt = null;
+
+function formatNaira(value) {
+  const n = Math.round(Number(value) || 0);
+  return "₦" + n.toLocaleString("en-US");
+}
 
 // ── LOADING ──
 function showLoad() {
@@ -324,70 +339,62 @@ function hideLoad() {
 
 // ── AUTH ──
 async function initAuth() {
-  if (DEMO_MODE) {
-    // Demo: show login screen, wait for doLogin()
-    return;
-  }
-  showLoad();
-  const {
-    data: { session },
-  } = await sb.auth.getSession();
-  hideLoad();
-  if (session) {
-    document.getElementById("login-screen").style.display = "none";
-    document.getElementById("app").style.display = "block";
-    const initials = session.user.email.substring(0, 2).toUpperCase();
-    document.getElementById("user-av").textContent = initials;
-    await loadData();
-  }
+  updateDateDisplay();
 }
 
 async function doLogin() {
-  if (DEMO_MODE) {
-    document.getElementById("login-screen").style.display = "none";
-    document.getElementById("app").style.display = "block";
-    document.getElementById("user-av").textContent = "DM";
-    renderAll();
-    return;
-  }
-  const email = document.getElementById("li-email").value.trim();
+  const name = document.getElementById("li-email").value.trim();
   const pass = document.getElementById("li-pass").value;
   const errEl = document.getElementById("li-err");
-  const btn = document.getElementById("li-btn");
-  if (!email || !pass) {
-    errEl.textContent = "Enter email and password.";
-    errEl.style.display = "block";
-    return;
-  }
-  btn.disabled = true;
-  btn.textContent = "Signing in...";
-  const { data, error } = await sb.auth.signInWithPassword({
-    email,
-    password: pass,
-  });
-  btn.disabled = false;
-  btn.textContent = "Sign In →";
-  if (error) {
-    errEl.textContent = error.message;
+  if (!name || !pass) {
+    errEl.textContent = "Enter any name and password.";
     errEl.style.display = "block";
     return;
   }
   errEl.style.display = "none";
   document.getElementById("login-screen").style.display = "none";
   document.getElementById("app").style.display = "block";
-  document.getElementById("user-av").textContent = data.user.email
-    .substring(0, 2)
+  const initials = name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
     .toUpperCase();
-  await loadData();
+  document.getElementById("user-av").textContent = initials;
+  document.getElementById("dashboard-user").textContent = name.split(/\s+/)[0];
+  updateDateDisplay();
+  if (DEMO_MODE) renderAll();
+  else await loadData();
 }
 
 async function doLogout() {
   if (!confirm("Sign out?")) return;
-  if (!DEMO_MODE) await sb.auth.signOut();
   document.getElementById("app").style.display = "none";
   document.getElementById("login-screen").style.display = "flex";
   document.getElementById("li-pass").value = "";
 }
+
+function updateDateDisplay() {
+  const now = new Date();
+  const dateEl = document.getElementById("current-date");
+  const timeEl = document.getElementById("current-time");
+  if (dateEl) {
+    dateEl.textContent = now.toLocaleDateString("en-GB", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  }
+  if (timeEl) {
+    timeEl.textContent = now.toLocaleTimeString("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
+}
+
+setInterval(updateDateDisplay, 30000);
 
 async function loadData() {
   if (DEMO_MODE) {
@@ -491,7 +498,7 @@ function renderDashboard() {
       (o) => `
     <tr><td class="oid">${o.id}</td><td><span class="cust">${o.customer}</span></td>
     <td>${o.items} ×${o.qty}</td><td>${sb2(o.status)}</td>
-    <td style="color:var(--lime);font-weight:700">$${o.total}</td></tr>`,
+    <td style="color:var(--lime);font-weight:700">${formatNaira(o.total)}</td></tr>`,
     )
     .join("");
   // activity feed
@@ -553,7 +560,7 @@ function renderOrders(filter) {
     <td>${sb2(o.status)}</td>
     <td style="color:var(--muted)">${o.assigned || "—"}</td>
     <td style="font-family:'DM Mono',monospace">${o.due || "—"}</td>
-    <td style="color:var(--lime);font-weight:700">$${o.total}</td>
+    <td style="color:var(--lime);font-weight:700">${formatNaira(o.total)}</td>
     <td>${pb(o.paid)}</td>
     <td style="display:flex;gap:4px;flex-wrap:wrap">
       <button class="btn btn-ghost btn-sm" onclick="cycleStatus('${o.id}','${o.status}')">↻</button>
@@ -572,16 +579,16 @@ function renderBilling() {
   const unpaidCount = invoices.filter(
     (i) => i.status === "Unpaid",
   ).length;
-  document.getElementById("b-rev").textContent = "$" + total.toFixed(0);
+  document.getElementById("b-rev").textContent = formatNaira(total);
   document.getElementById("b-out").textContent = unpaidCount;
-  document.getElementById("b-coll").textContent = "$" + paid.toFixed(0);
+  document.getElementById("b-coll").textContent = formatNaira(paid);
   document.getElementById("billing-tb").innerHTML = invoices
     .map(
       (i) => `
     <tr><td class="oid">${i.id}</td><td><span class="cust">${i.customer}</span></td>
     <td style="color:var(--cyan)">${i.order_id || "—"}</td>
     <td style="font-family:'DM Mono',monospace">${i.date || "—"}</td>
-    <td style="color:var(--lime);font-weight:700">$${i.amount}</td>
+    <td style="color:var(--lime);font-weight:700">${formatNaira(i.amount)}</td>
     <td>${ib(i.status)}</td>
     <td>${i.status === "Unpaid" ? `<button class="btn btn-lime btn-sm" onclick="markPaid('${i.id}')">Mark Paid</button>` : '<span style="color:var(--muted);font-size:0.75rem">✓</span>'}</td>
     </tr>`,
@@ -605,7 +612,7 @@ function renderEmployees() {
 .map((n) => n[0])
 .join("")}</div>
       <div class="emp-name">${e.name}</div>
-      <div class="emp-role">${e.role} · $${e.rate}/hr</div>
+      <div class="emp-role">${e.role} · ${formatNaira(e.rate)}/hr</div>
       ${e.on_duty ? '<span class="badge b-on">On Duty</span>' : '<span class="badge b-off">Off</span>'}
       <div class="emp-row"><span>Orders</span><strong>${e.orders_count || 0}</strong></div>
       <div class="emp-row"><span>Efficiency</span><strong style="color:var(--lime)">${e.efficiency || 90}%</strong></div>
@@ -661,7 +668,7 @@ function renderInventory() {
     <td style="color:var(--muted)">${it.category}</td>
     <td style="font-weight:700;color:${it.qty < it.min_level ? "var(--pink)" : "var(--white)"}">${it.qty}</td>
     <td style="color:var(--muted)">${it.min_level}</td>
-    <td style="font-family:'DM Mono',monospace">$${it.cost.toFixed(2)}</td>
+    <td style="font-family:'DM Mono',monospace">${formatNaira(it.cost)}</td>
     <td><div class="inv-bar-wrap"><div class="inv-bar" style="width:${pct}%;background:${col}"></div></div></td>
     <td>${stb(it)}</td>
     <td style="display:flex;gap:4px">
@@ -680,16 +687,16 @@ function renderCustomers() {
     <td style="font-family:'DM Mono',monospace">${c.phone || "—"}</td>
     <td style="color:var(--muted)">${c.email || "—"}</td>
     <td style="font-weight:700">${c.orders_count || 0}</td>
-    <td style="color:var(--lime);font-weight:700">$${c.total_spent || 0}</td>
+    <td style="color:var(--lime);font-weight:700">${formatNaira(c.total_spent || 0)}</td>
     <td>${c.active ? '<span class="badge b-on">Active</span>' : '<span class="badge b-unpaid">Inactive</span>'}</td></tr>`,
     )
     .join("");
 }
 
 function renderReports() {
-  document.getElementById("rp-rev").textContent =
-    "$" +
-    orders.reduce((a, o) => a + parseFloat(o.total), 0).toFixed(0);
+  document.getElementById("rp-rev").textContent = formatNaira(
+    orders.reduce((a, o) => a + parseFloat(o.total), 0),
+  );
   document.getElementById("rp-done").textContent = orders.filter(
     (o) => o.status === "Ready",
   ).length;
@@ -712,7 +719,7 @@ function renderReports() {
     .map(
       ([s, r]) => `
     <div class="rev-bar-wrap">
-      <div class="rev-bar-top"><span>${s}</span><span style="color:${cols[s] || "var(--lime)"}">$${r.toFixed(0)} · ${Math.round((r / total) * 100)}%</span></div>
+      <div class="rev-bar-top"><span>${s}</span><span style="color:${cols[s] || "var(--lime)"}">${formatNaira(r)} · ${Math.round((r / total) * 100)}%</span></div>
       <div class="rev-bar-bg"><div class="rev-bar-fill" style="width:${Math.round((r / total) * 100)}%;background:${cols[s] || "var(--lime)"}"></div></div>
     </div>`,
     )
@@ -786,9 +793,10 @@ function calcTotal() {
   document.getElementById("r-svc").textContent =
     document.getElementById("o-service").value || "—";
   document.getElementById("r-calc").textContent =
-    `${qty} × $${price.toFixed(2)}`;
-  document.getElementById("r-total").textContent =
-    "$" + (price * qty).toFixed(2);
+    `${qty} × ${formatNaira(price)}`;
+  document.getElementById("r-total").textContent = formatNaira(
+    price * qty,
+  );
 }
 
 // ── SUBMITS ──
@@ -873,7 +881,7 @@ async function submitEmployee() {
   const role = document.getElementById("em-role").value;
   const phone = document.getElementById("em-phone").value.trim();
   const rate =
-    parseFloat(document.getElementById("em-rate").value) || 15;
+    parseFloat(document.getElementById("em-rate").value) || 800;
   if (!name) return alert("Enter name.");
   const newEmp = {
     id: String(Date.now()),
@@ -1043,7 +1051,7 @@ function buildReceiptHTML(o) {
   <div class="rr"><span>Due</span><span>${o.due || "—"}</span></div>
   <div class="rr"><span>Status</span><span>${o.status}</span></div>
   ${o.notes ? `<div class="rr"><span>Notes</span><span>${o.notes}</span></div>` : ""}
-  <div class="rr rtot"><span>TOTAL</span><span>$${parseFloat(o.total).toFixed(2)}</span></div>
+  <div class="rr rtot"><span>TOTAL</span><span>${formatNaira(o.total)}</span></div>
   <div class="rr"><span>Payment</span><span style="color:${o.paid ? "var(--lime)" : "var(--pink)"}">${o.paid ? "✓ Paid" : "⚠ Unpaid"}</span></div>
   <div style="text-align:center;margin-top:1.2rem;font-size:0.65rem;color:var(--muted)">Thank you for choosing Sam-D · (090) 000-0000</div>`;
 }
@@ -1064,7 +1072,7 @@ function buildPrint(o) {
     <div class="pr-row"><span>Item</span><span>${o.items} ×${o.qty}</span></div>
     <div class="pr-row"><span>Service</span><span>${o.service}</span></div>
     <div class="pr-row"><span>Due</span><span>${o.due || "—"}</span></div>
-    <div class="pr-total"><span>TOTAL</span><span>$${parseFloat(o.total).toFixed(2)}</span></div>
+    <div class="pr-total"><span>TOTAL</span><span>${formatNaira(o.total)}</span></div>
     <div class="pr-row"><span>Payment</span><span>${o.paid ? "Paid" : "Unpaid"}</span></div>
     <div class="pr-foot">Thank you for choosing Sam-D! · (090) 000-0000</div>`;
 }
@@ -1072,7 +1080,7 @@ function buildPrint(o) {
 function exportTxt() {
   if (!currentReceipt) return;
   const o = currentReceipt;
-  const txt = `sam Receipt\n${"═".repeat(28)}\nOrder: ${o.id}\nCustomer: ${o.customer}\nItem: ${o.items} x${o.qty}\nService: ${o.service}\nDue: ${o.due || "—"}\nStatus: ${o.status}\n${"─".repeat(28)}\nTOTAL: $${parseFloat(o.total).toFixed(2)}\nPayment: ${o.paid ? "Paid" : "Unpaid"}\n${"═".repeat(28)}\nThank you for choosing Sam-D!`;
+  const txt = `sam Receipt\n${"═".repeat(28)}\nOrder: ${o.id}\nCustomer: ${o.customer}\nItem: ${o.items} x${o.qty}\nService: ${o.service}\nDue: ${o.due || "—"}\nStatus: ${o.status}\n${"─".repeat(28)}\nTOTAL: ${formatNaira(o.total)}\nPayment: ${o.paid ? "Paid" : "Unpaid"}\n${"═".repeat(28)}\nThank you for choosing Sam-D!`;
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain" }));
   a.download = `Receipt-${o.id}.txt`;
@@ -1099,8 +1107,7 @@ function portalSearch() {
     o.items + " ×" + o.qty;
   document.getElementById("pr-svc").textContent = o.service;
   document.getElementById("pr-due").textContent = o.due || "—";
-  document.getElementById("pr-total").textContent =
-    "$" + parseFloat(o.total).toFixed(2);
+  document.getElementById("pr-total").textContent = formatNaira(o.total);
   document.getElementById("pr-paid").textContent = o.paid
     ? "✓ Paid"
     : "⚠ Unpaid";
