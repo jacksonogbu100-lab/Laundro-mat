@@ -346,8 +346,8 @@ async function doLogin() {
   const name = document.getElementById("li-email").value.trim();
   const pass = document.getElementById("li-pass").value;
   const errEl = document.getElementById("li-err");
-  if (!name || !pass) {
-    errEl.textContent = "Enter any name and password.";
+  if (name !== "SAM" || pass !== "123456") {
+    errEl.textContent = "Incorrect username or password.";
     errEl.style.display = "block";
     return;
   }
